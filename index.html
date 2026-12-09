@@ -95,6 +95,8 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
 .btn-edit{padding:5px 10px;border-radius:8px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:12px;cursor:pointer}
 .btn-del{padding:5px 10px;border-radius:8px;border:1.5px solid #fecaca;background:#fff;color:#991b1b;font-size:12px;cursor:pointer}
 .dept-pill{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;border:1px solid}
+.ls-sw{position:relative;display:inline-block;width:38px;height:22px;cursor:pointer}.ls-sw input{opacity:0;width:0;height:0;position:absolute}.ls-sw span{position:absolute;inset:0;background:#fca5a5;border-radius:22px;transition:.15s}.ls-sw span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}.ls-sw input:checked+span{background:#22c55e}.ls-sw input:checked+span:before{transform:translateX(16px)}
+.ls-mini{padding:2px 7px;border-radius:6px;border:1px solid #e5e5e5;background:#fff;font-size:10px;cursor:pointer;color:#555}
 .emp-table{width:100%;border-collapse:collapse;font-size:13px}
 .emp-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #f3f3f3;background:#fafafa}
 .emp-table td{padding:12px 14px;border-bottom:1px solid #f6f6f6;color:#333;vertical-align:middle}
@@ -228,6 +230,7 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
           <div style="display:flex;gap:10px">
             <button id="btn-annual-year-68" onclick="selectAnnualYear('emp',2568)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2568</button>
             <button id="btn-annual-year-69" onclick="selectAnnualYear('emp',2569)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #1a1a1a;background:#1a1a1a;color:#fff;font-size:13px;font-weight:600;cursor:pointer">ปี 2569</button>
+            <button id="btn-annual-year-70" onclick="selectAnnualYear('emp',2570)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2570</button>
           </div>
         </div>
         <div id="comp-extra" class="hidden" style="margin-bottom:16px">
@@ -292,6 +295,7 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
           <div style="display:flex;gap:10px">
             <button id="sup-btn-annual-year-68" onclick="selectAnnualYear('sup',2568)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2568</button>
             <button id="sup-btn-annual-year-69" onclick="selectAnnualYear('sup',2569)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #1a1a1a;background:#1a1a1a;color:#fff;font-size:13px;font-weight:600;cursor:pointer">ปี 2569</button>
+            <button id="sup-btn-annual-year-70" onclick="selectAnnualYear('sup',2570)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2570</button>
           </div>
         </div>
         <div id="sup-comp-extra" class="hidden" style="margin-bottom:16px">
@@ -384,6 +388,7 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
           <div style="display:flex;gap:10px">
             <button id="mgr-btn-annual-year-68" onclick="selectAnnualYear('mgr',2568)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2568</button>
             <button id="mgr-btn-annual-year-69" onclick="selectAnnualYear('mgr',2569)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #1a1a1a;background:#1a1a1a;color:#fff;font-size:13px;font-weight:600;cursor:pointer">ปี 2569</button>
+            <button id="mgr-btn-annual-year-70" onclick="selectAnnualYear('mgr',2570)" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid #e8e8e8;background:#fff;color:#555;font-size:13px;font-weight:600;cursor:pointer">ปี 2570</button>
           </div>
         </div>
         <div id="mgr-comp-extra" class="hidden" style="margin-bottom:16px">
@@ -452,6 +457,7 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
       <button class="tab-btn active" onclick="adminMainTab('leaves',this)">📋 คำขอลา</button>
       <button class="tab-btn" onclick="adminMainTab('employees',this)">👥 จัดการพนักงาน</button>
       <button class="tab-btn" onclick="adminMainTab('holidays',this)">🗓️ วันหยุดชดเชย</button>
+      <button class="tab-btn" onclick="adminMainTab('leavesettings',this)">🔒 เปิด-ปิดวันลา</button>
       <button class="tab-btn" onclick="adminMainTab('calendar',this)">📅 ปฏิทิน</button>
     </div>
     <div id="admin-leaves">
@@ -510,6 +516,17 @@ header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-inde
         <thead><tr><th>ชื่อ-นามสกุล</th><th>Username</th><th>ตำแหน่ง</th><th>ฝ่าย</th><th>บริษัท</th><th>Role</th><th>จัดการ</th></tr></thead>
         <tbody id="emp-tbody"></tbody>
       </table></div></div>
+    </div>
+    <div id="admin-leavesettings" class="hidden">
+      <p style="font-size:12.5px;color:#999;margin-bottom:12px">เปิด-ปิดประเภทการลาของพนักงานแต่ละคน — ประเภทที่ <b style="color:#991b1b">ปิด</b> พนักงานจะกดยื่นลาไม่ได้ (ค่าเริ่มต้นคือเปิดทั้งหมด) · การเปลี่ยนมีผลทันที</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <input class="search-input" id="ls-search" placeholder="🔍 ค้นหาชื่อ / ตำแหน่ง / ฝ่าย..." oninput="renderLeaveSettings()" style="width:240px">
+        <select id="ls-company" class="search-input" onchange="renderLeaveSettings()" style="cursor:pointer"><option value="">ทุกบริษัท</option></select>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#555;cursor:pointer"><input type="checkbox" id="ls-only-closed" onchange="renderLeaveSettings()"> แสดงเฉพาะคนที่มีประเภทลาที่ปิดอยู่</label>
+        <span id="ls-count" style="font-size:12px;color:#aaa;margin-left:auto"></span>
+      </div>
+      <div class="table-card" style="padding:16px;margin-bottom:14px;border-color:#fde68a;background:#fffdf5"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span>🏖️</span><strong style="font-size:14px">ลาพักร้อนปี 2570 — เปิด/ปิดตามบริษัท</strong></div><p style="font-size:12px;color:#999;margin-bottom:12px">ปี 2570 ใช้ได้ตั้งแต่ <b>26 ธ.ค. 2569</b> (รอบตัดวันที่ 25) — บริษัทที่ปิดไว้ หรือยังไม่ถึงวันเปิด พนักงานจะเลือกโควต้าปี 2570 ตอนยื่นลาไม่ได้</p><div id="ls-annual70" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <div class="table-card"><div style="overflow-x:auto"><table class="emp-table" id="ls-table"><thead id="ls-thead"></thead><tbody id="ls-tbody"></tbody></table></div></div>
     </div>
     <div id="admin-holidays" class="hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
@@ -755,6 +772,88 @@ function refHistory(){return db.ref(bPath("history"));}
 function refQuota(){return db.ref(bPath("quota"));}
 function refUser(k){return db.ref(bPath("users/"+k));}
 function refAudit(){return db.ref(bPath("auditLog"));}
+function refLeaveSettings(){return db.ref(bPath("leaveSettings"));}
+var leaveSettingsData={};
+function refAnnualYearSettings(){return db.ref(bPath("annualYearSettings"));}
+var annualYearSettings={};
+var ANNUAL_GATED_YEARS={2570:"2026-12-26"};
+function annualGateKey(uid){var u=usersData[uid]||{};return u.company||"_none";}
+function isAnnualYearOpen(uid,y){
+  if(!ANNUAL_GATED_YEARS[y])return true;
+  var c=(annualYearSettings[y]||{})[annualGateKey(uid)];
+  var open=!c||c.open!==false,from=(c&&c.from)||ANNUAL_GATED_YEARS[y];
+  return open&&localISODate()>=from;
+}
+function annualYearClosedMsg(y){return "ลาพักร้อนปี "+y+" ยังไม่เปิดให้ใช้งานสำหรับบริษัทของคุณ (เปิดตั้งแต่ 26 ธ.ค. 2569 หรือเมื่อผู้ดูแลระบบเปิดให้)";}
+function renderAnnual70(){
+  var box=$("ls-annual70");if(!box)return;
+  var y=2570,keys=Object.keys(COMPANIES).concat(["_none"]);
+  box.innerHTML=keys.map(function(k){
+    var c=(annualYearSettings[y]||{})[k],open=!c||c.open!==false,from=(c&&c.from)||ANNUAL_GATED_YEARS[y];
+    var info=COMPANIES[k]||{short:"—",label:"ไม่ระบุบริษัท",color:"#555",bg:"#f5f5f5",border:"#e0e0e0"};
+    var today=localISODate(),st=!open?["🚫 ปิดอยู่","#991b1b"]:(today>=from?["✅ เปิดใช้งานแล้ว","#166534"]:["⏳ รอวันเปิด","#92400e"]);
+    return "<div style='display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;border:1px solid #f0e6c8;border-radius:10px;background:#fff'><span class='company-pill' style='color:"+info.color+";background:"+info.bg+";border-color:"+info.border+";min-width:38px;text-align:center'>"+info.short+"</span><span style='font-size:12.5px;flex:1;min-width:150px'>"+info.label+"</span><label class='ls-sw' title='เปิด/ปิดปี 2570'><input type='checkbox' id='ay-open-"+k+"'"+(open?" checked":"")+" onchange=\"lsSaveAnnualYear('"+k+"')\"><span></span></label><label style='font-size:11px;color:#888;display:flex;align-items:center;gap:6px'>เปิดตั้งแต่ <input type='date' id='ay-from-"+k+"' value='"+from+"' onchange=\"lsSaveAnnualYear('"+k+"')\" style='padding:4px 6px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:12px'></label><span style='font-size:11.5px;font-weight:600;color:"+st[1]+";min-width:110px;text-align:right'>"+st[0]+"</span></div>";
+  }).join("");
+}
+async function lsSaveAnnualYear(k){
+  var y=2570,o=$("ay-open-"+k),d=$("ay-from-"+k);if(!o||!d)return;
+  var from=d.value||ANNUAL_GATED_YEARS[y];
+  try{await refAnnualYearSettings().child(y+"/"+k).set({open:!!o.checked,from:from});auditLog("annual_year_setting","",{year:y,company:k,open:!!o.checked,from:from});}
+  catch(e){alert("บันทึกไม่สำเร็จ: "+e.message);renderAnnual70();}
+}
+function isLeaveTypeOpen(uid,typeId){var s=leaveSettingsData[uid];return !(s&&s[typeId]===false);}
+function lsFilteredUsers(){
+  var q=(($("ls-search")||{value:""}).value||"").toLowerCase(),co=($("ls-company")||{value:""}).value||"",onlyClosed=!!($("ls-only-closed")&&$("ls-only-closed").checked);
+  return getAllUsers().filter(function(u){
+    if(!canLeave(u.role))return false;
+    if(co&&u.company!==co)return false;
+    if(q){var dl=(u.dept&&DEPTS[u.dept])?DEPTS[u.dept].label.toLowerCase():"";if(!((u.name||"").toLowerCase().includes(q)||(u.username||"").toLowerCase().includes(q)||(u.position||"").toLowerCase().includes(q)||dl.includes(q)))return false;}
+    if(onlyClosed&&!TYPES.some(function(t){return !isLeaveTypeOpen(u._key,t.id);}))return false;
+    return true;
+  }).sort(function(a,b){return (a.name||"").localeCompare(b.name||"","th");});
+}
+function renderLeaveSettings(){
+  if(!currentUser||currentUser.role!=="admin")return;
+  var wrap=$("admin-leavesettings");if(!wrap||wrap.classList.contains("hidden"))return;
+  var sel=$("ls-company");
+  if(sel&&sel.options.length<=1){Object.keys(COMPANIES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=COMPANIES[k].short+" — "+COMPANIES[k].label;sel.appendChild(o);});}
+  renderAnnual70();
+  var users=lsFilteredUsers();
+  var head="<tr><th style='min-width:180px'>พนักงาน</th>"+TYPES.map(function(t){
+    var closed=users.filter(function(u){return !isLeaveTypeOpen(u._key,t.id);}).length;
+    return "<th style='text-align:center;min-width:92px'><div style='font-size:15px'>"+t.icon+"</div><div style='font-size:10px;text-transform:none;letter-spacing:0;margin:2px 0'>"+t.label+"</div><div style='font-size:10px;text-transform:none;letter-spacing:0;color:"+(closed?"#991b1b":"#16a34a")+"'>"+(closed?"ปิด "+closed+" คน":"เปิดทั้งหมด")+"</div><div style='display:flex;gap:3px;justify-content:center;margin-top:4px'><button class='ls-mini' style='color:#166534' onclick=\"lsBulkType('"+t.id+"',true)\">เปิดทั้งหมด</button><button class='ls-mini' style='color:#991b1b' onclick=\"lsBulkType('"+t.id+"',false)\">ปิดทั้งหมด</button></div></th>";
+  }).join("")+"<th style='text-align:center;min-width:120px'>ทั้งแถว</th></tr>";
+  $("ls-thead").innerHTML=head;
+  $("ls-count").textContent="แสดง "+users.length+" คน";
+  $("ls-tbody").innerHTML=users.length?users.map(function(u){
+    var anyClosed=TYPES.some(function(t){return !isLeaveTypeOpen(u._key,t.id);});
+    return "<tr"+(anyClosed?" style='background:#fffafa'":"")+"><td><div style='font-weight:600'>"+u.name+"</div><div style='font-size:11px;color:#aaa'>"+(u.position||"—")+(u.dept&&DEPTS[u.dept]?" · "+DEPTS[u.dept].label:"")+(u.company&&COMPANIES[u.company]?" · "+COMPANIES[u.company].short:"")+"</div></td>"+TYPES.map(function(t){
+      var open=isLeaveTypeOpen(u._key,t.id);
+      return "<td style='text-align:center'><label class='ls-sw' title='"+t.label+": "+(open?"เปิด":"ปิด")+"'><input type='checkbox'"+(open?" checked":"")+" onchange=\"lsToggle('"+u._key+"','"+t.id+"',this.checked)\"><span></span></label></td>";
+    }).join("")+"<td style='text-align:center;white-space:nowrap'><button class='ls-mini' style='color:#166534' onclick=\"lsBulkUser('"+u._key+"',true)\">เปิดทั้งหมด</button> <button class='ls-mini' style='color:#991b1b' onclick=\"lsBulkUser('"+u._key+"',false)\">ปิดทั้งหมด</button></td></tr>";
+  }).join(""):"<tr><td colspan='"+(TYPES.length+2)+"' style='text-align:center;color:#bbb;padding:24px'>ไม่พบพนักงาน</td></tr>";
+}
+async function lsToggle(uid,typeId,open){
+  try{
+    if(open)await refLeaveSettings().child(uid+"/"+typeId).remove();else await refLeaveSettings().child(uid+"/"+typeId).set(false);
+    auditLog("leave_type_"+(open?"open":"close"),uid,{type:typeId});
+  }catch(e){alert("บันทึกไม่สำเร็จ: "+e.message);renderLeaveSettings();}
+}
+async function lsApply(pairs,open,msg){
+  if(!pairs.length)return;
+  if(!confirm(msg))return;
+  var upd={};pairs.forEach(function(p){upd[p[0]+"/"+p[1]]=open?null:false;});
+  try{await refLeaveSettings().update(upd);auditLog("leave_type_bulk_"+(open?"open":"close"),"",{count:pairs.length,pairs:pairs.slice(0,50).map(function(p){return p[0]+":"+p[1];}).join(",")});}
+  catch(e){alert("บันทึกไม่สำเร็จ: "+e.message);}
+}
+function lsBulkType(typeId,open){
+  var users=lsFilteredUsers(),t=TYPES.filter(function(x){return x.id===typeId;})[0];
+  lsApply(users.map(function(u){return [u._key,typeId];}),open,(open?"เปิด":"ปิด")+" \""+t.label+"\" ให้พนักงานที่แสดงอยู่ทั้งหมด "+users.length+" คน?");
+}
+function lsBulkUser(uid,open){
+  var u=usersData[uid];if(!u)return;
+  lsApply(TYPES.map(function(t){return [uid,t.id];}),open,(open?"เปิด":"ปิด")+"วันลาทุกประเภทของ "+u.name+"?");
+}
 /* ── Audit log: บันทึกว่าใครทำอะไร เมื่อไหร่ ค่าเดิม→ค่าใหม่ ── */
 function auditLog(action,targetUserId,detail){
   try{
@@ -828,7 +927,32 @@ function isoToday(){return localISODate();}
 function stamp(){var n=new Date();return n.getFullYear()+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0");}
 function calcTenure(s){if(!s)return "";var st=new Date(s),now=new Date(),y=now.getFullYear()-st.getFullYear(),m=now.getMonth()-st.getMonth();if(m<0){y--;m+=12;}return(y>0?(y+" ปี "+(m>0?m+" เดือน":"")):(m>0?m+" เดือน":"น้อยกว่า 1 เดือน")).trim();}
 function hasOneYearTenure(startDate){if(!startDate)return true;var oneYearLater=new Date(startDate);oneYearLater.setFullYear(oneYearLater.getFullYear()+1);return new Date()>=oneYearLater;}
-function getAnnualQuotaTotal(startDate){return hasOneYearTenure(startDate)?DEFAULT_QUOTA.annual.total:0;}
+/* กฎลาพักร้อน: ปีละ 6 วัน, รอบปีนับ 26 ธ.ค. - 25 ธ.ค., ครบ 1 ปีแล้วในปีไหน ได้สัดส่วนตามเดือนเต็มที่เหลือจนสิ้นรอบปีนั้น (เดือนละ 0.5 วัน) */
+var ANNUAL_CYCLE_END_DAY=25;
+function annualEntitlement(startDate,year){
+  var full=DEFAULT_QUOTA.annual.total;
+  if(!startDate)return{total:full,eligible:true,months:12,full:true,anniv:null};
+  var st=new Date(startDate);if(isNaN(st))return{total:full,eligible:true,months:12,full:true,anniv:null};
+  var anniv=new Date(st.getFullYear()+1,st.getMonth(),st.getDate());
+  var ce=year-543;
+  var yStart=new Date(ce-1,11,ANNUAL_CYCLE_END_DAY+1);
+  var yEndExcl=new Date(ce,11,ANNUAL_CYCLE_END_DAY+1);
+  if(anniv>=yEndExcl)return{total:0,eligible:false,months:0,full:false,anniv:anniv};
+  if(anniv<=yStart)return{total:full,eligible:true,months:12,full:true,anniv:anniv};
+  var m=(yEndExcl.getFullYear()-anniv.getFullYear())*12+(yEndExcl.getMonth()-anniv.getMonth());
+  if(yEndExcl.getDate()<anniv.getDate())m--;
+  m=Math.max(0,Math.min(12,m));
+  return{total:Math.min(full,m*full/12),eligible:true,months:m,full:false,anniv:anniv};
+}
+function getAnnualQuotaTotal(startDate,year){return annualEntitlement(startDate,year||getCurrentBuddhistYear()).total;}
+function annualRuleNote(uid,y){
+  var u=usersData[uid]||{},e=annualEntitlement(u.startDate,y);
+  if(!u.startDate)return "ไม่มีวันเริ่มงาน — ใช้โควต้าเต็ม "+e.total+" วัน";
+  var a=e.anniv?(e.anniv.getDate()+" "+MONTHS[e.anniv.getMonth()+1]+" "+(e.anniv.getFullYear()+543)):"";
+  if(!e.eligible)return "ครบ 1 ปีวันที่ "+a+" — ยังไม่ถึงรอบปี "+y+" (ไม่มีสิทธิ์)";
+  if(e.full)return "ครบ 1 ปีวันที่ "+a+" — ได้เต็มปี "+e.total+" วัน";
+  return "ครบ 1 ปีวันที่ "+a+" — เหลือ "+e.months+" เดือนก่อนสิ้นรอบปี (25 ธ.ค.) → ได้ "+e.total+" วัน (ค่าที่ระบบคำนวณ)";
+}
 function getCurrentBuddhistYear(){return new Date().getFullYear()+543;}
 function annualYearFromRecord(h){if(h&&h.annualYear)return h.annualYear;var iso=h&&h.from?parseThaiDate(h.from):"";var y=iso?parseInt(iso.split("-")[0]):NaN;return isNaN(y)?getCurrentBuddhistYear():y;}
 
@@ -931,7 +1055,7 @@ function openCalDayDetail(iso,prefix){
 function buddhistYearFromISO(iso){if(!iso)return getCurrentBuddhistYear();var y=parseInt(iso.split("-")[0]);return isNaN(y)?getCurrentBuddhistYear():y+543;}
 function getAnnualQuotaYears(uid){
   var raw=(quotaData[uid]&&quotaData[uid].annual)||{};
-  var ys={};ys[getCurrentBuddhistYear()]=1;
+  var ys={};ys[getCurrentBuddhistYear()]=1;ys[2570]=1;
   getHolidayYears().forEach(function(y){ys[y]=1;});
   if(!(raw.used!==undefined||raw.total!==undefined)){Object.keys(raw).forEach(function(y){ys[y]=1;});}
   return Object.keys(ys).map(Number).sort(function(a,b){return a-b;});
@@ -939,8 +1063,9 @@ function getAnnualQuotaYears(uid){
 function getAnnualQuotaForYear(uid,year){
   var raw=(quotaData[uid]&&quotaData[uid].annual)||{};
   var u=usersData[uid]||{};
-  var defTotal=getAnnualQuotaTotal(u.startDate);
-  var defEligible=hasOneYearTenure(u.startDate);
+  var _ent=annualEntitlement(u.startDate,year);
+  var defTotal=_ent.total;
+  var defEligible=_ent.eligible;
   if(raw.used!==undefined||raw.total!==undefined){
     return year===getCurrentBuddhistYear()?{used:raw.used||0,total:(raw.total!==undefined&&raw.total!==null)?raw.total:defTotal,eligible:raw.eligible!==undefined?!!raw.eligible:defEligible}:{used:0,total:defTotal,eligible:defEligible};
   }
@@ -975,6 +1100,7 @@ function statusBadge(s){var c=STATUS_CFG[s]||{label:s,cls:"b-pending"};return "<
 function typeBadge(t,d,u){return "<span class='badge "+(TYPE_CLS[t]||"b-personal")+"' style='padding:2px 8px;border-radius:20px'>"+d+" "+(u||"วัน")+"</span>";}
 function deptPill(did){if(!did)return "";var d=DEPTS[did]||DEPTS.other;return "<span class='dept-pill' style='color:"+d.color+";background:"+d.bg+";border-color:"+d.border+"'>"+d.label+"</span>";}
 function companyPill(cid){if(!cid)return "";var c=COMPANIES[cid];if(!c)return "";return "<span class='company-pill' style='color:"+c.color+";background:"+c.bg+";border-color:"+c.border+"'>"+c.short+"</span>";}
+function setAnnualYearBtns(y,pre){[[2568,"68"],[2569,"69"],[2570,"70"]].forEach(function(p){var b=$(pre+"btn-annual-year-"+p[1]);if(!b)return;var a=y===p[0];b.style.background=a?"#1a1a1a":"#fff";b.style.color=a?"#fff":"#555";b.style.borderColor=a?"#1a1a1a":"#e8e8e8";});}
 function setYearBtn(y,id68,id69){var b68=$(id68),b69=$(id69);if(b68){b68.style.background=y===2568?"#1a1a1a":"#fff";b68.style.color=y===2568?"#fff":"#555";b68.style.borderColor=y===2568?"#1a1a1a":"#e8e8e8";}if(b69){b69.style.background=y===2569?"#1a1a1a":"#fff";b69.style.color=y===2569?"#fff":"#555";b69.style.borderColor=y===2569?"#1a1a1a":"#e8e8e8";}}
 function dlFile(content,type,filename){var blob=new Blob([content],{type:type+";charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
 
@@ -985,14 +1111,16 @@ function startListeners(){
   refHistory().on("value",function(s){historyData=s.val()||{};refreshViews();});
   refQuota().on("value",function(s){quotaData=s.val()||{};refreshViews();});
   db.ref(bPath("allowedHolidays")).on("value",function(s){allowedHolidaysData=s.val()||{};});
+  refLeaveSettings().on("value",function(s){leaveSettingsData=s.val()||{};refreshViews();});
+  refAnnualYearSettings().on("value",function(s){annualYearSettings=s.val()||{};refreshViews();});
   db.ref(bPath("holidays")).on("value",function(s){holidaysData=s.val()||{};if($("admin-holidays")&&!$("admin-holidays").classList.contains("hidden"))renderAdminHolidays();});
   db.ref(bPath("settings/telegram")).on("value",function(s){telegramSettings=s.val()||null;});
 }
-function stopListeners(){if(currentBranch){["users","history","quota","allowedHolidays","holidays","settings/telegram"].forEach(function(p){db.ref(currentBranch+"/"+p).off();});}}
+function stopListeners(){if(currentBranch){["users","history","quota","allowedHolidays","holidays","settings/telegram","leaveSettings","annualYearSettings"].forEach(function(p){db.ref(currentBranch+"/"+p).off();});}}
 function refreshViews(){
   if(!currentUser)return;
   var r=currentUser.role;
-  if(r==="admin"){renderLeaves();renderEmpTable();}
+  if(r==="admin"){renderLeaves();renderEmpTable();renderLeaveSettings();}
   else if(r==="supervisor"){renderSupDashboard();renderSupApprove();}
   else if(isManagerLevel(r)){renderMgrOverview();renderApprove();}
   else renderEmployee();
@@ -1043,11 +1171,14 @@ function buildTypeButtons(elId,active,onCb){
   var wrap=document.createElement("div");wrap.style.cssText="display:grid;grid-template-columns:repeat(4,1fr);gap:8px";
   TYPES.forEach(function(t){
     var qv=q[t.id]||{used:0,total:0},a=active===t.id;
+    var typeClosed=!isLeaveTypeOpen(currentUser._key,t.id);
     var rem=qv.total>0?"เหลือ "+(qv.total-qv.used)+" วัน":"";
     var btn=document.createElement("button");btn.type="button";btn.setAttribute("data-type-id",t.id);
     btn.style.cssText="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 6px;border-radius:12px;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;transition:all .15s;border:1.5px solid "+(a?"#1a1a1a":"#eee")+";background:"+(a?"#1a1a1a":"#fff")+";";
+    if(typeClosed){btn.disabled=true;btn.title="ประเภทการลานี้ถูกปิดโดยผู้ดูแลระบบ";btn.style.opacity="0.45";btn.style.cursor="not-allowed";btn.style.background="#f5f5f5";btn.style.borderColor="#eee";rem="🔒 ปิดอยู่";}
     btn.innerHTML="<div style='font-size:20px;margin-bottom:6px'>"+t.icon+"</div><div style='font-size:10px;color:"+(a?"#ccc":"#888")+";margin-bottom:2px;line-height:1.3'>"+t.label+"</div>"+(rem?"<div"+(t.id==="annual"?" id='"+prefix+"-annual-rem-label'":"")+" style='font-size:10px;color:"+(a?"#aaa":"#bbb")+"'>"+rem+"</div>":"");
     btn.addEventListener("click",function(){
+      if(typeClosed)return;
       wrap.querySelectorAll("button[data-type-id]").forEach(function(b){var isA=b.getAttribute("data-type-id")===t.id;b.style.background=isA?"#1a1a1a":"#fff";b.style.borderColor=isA?"#1a1a1a":"#eee";b.querySelectorAll("div").forEach(function(d,i){d.style.color=isA?(i===0?"#fff":i===1?"#ccc":"#aaa"):(i===0?"":"#888");});});
       if(onCb)onCb(t.id);else if(prefix==="mgr")mgrSelectType(t.id);else if(prefix==="sup")supSelectType(t.id);else selectType(t.id);
     });
@@ -1258,12 +1389,12 @@ function handleTypeSelect(prefix,id,updateFn){
   tw.removeAttribute("data-dayoff");
   if(ae)ae.classList.toggle("hidden",id!=="annual");
   if(id==="annual"){
-    var elgYears=[2568,2569].filter(function(y){var qv=(getUserQuota(currentUser._key,y).annual)||{};return qv.eligible!==false;});
+    var elgYears=[2568,2569,2570].filter(function(y){var qv=(getUserQuota(currentUser._key,y).annual)||{};return qv.eligible!==false&&isAnnualYearOpen(currentUser._key,y);});
     if(elgYears.length<=1){
       if(ae)ae.classList.add("hidden");
       ST[prefix].annualYear=elgYears.length?elgYears[0]:getCurrentBuddhistYear();
     }else{
-      setYearBtn(ST[prefix].annualYear||getCurrentBuddhistYear(),pre+"btn-annual-year-68",pre+"btn-annual-year-69");
+      setAnnualYearBtns(ST[prefix].annualYear||getCurrentBuddhistYear(),pre);
       updateAnnualYearButtons(prefix);
     }
     var albl=$(prefix+"-annual-rem-label");
@@ -1277,9 +1408,10 @@ function handleTypeSelect(prefix,id,updateFn){
 function selectAnnualYear(prefix,y){
   var qv0=(getUserQuota(currentUser._key,y).annual)||{};
   if(qv0.eligible===false){alert("⚠️ คุณไม่มีสิทธิ์ลาพักร้อนในปี "+y);return;}
+  if(!isAnnualYearOpen(currentUser._key,y)){alert("⚠️ "+annualYearClosedMsg(y));return;}
   ST[prefix].annualYear=y;
   var pre=prefix==="emp"?"":prefix+"-";
-  setYearBtn(y,pre+"btn-annual-year-68",pre+"btn-annual-year-69");
+  setAnnualYearBtns(y,pre);
   var lbl=$(prefix+"-annual-rem-label");
   if(lbl){var qv=getUserQuota(currentUser._key,y).annual||{used:0,total:0};lbl.textContent="เหลือ "+(qv.total-qv.used)+" วัน (ปี "+y+")";}
   var fn=prefix==="emp"?updateSubmitBtn:prefix==="sup"?supUpdateSubmitBtn:mgrUpdateSubmitBtn;
@@ -1288,16 +1420,17 @@ function selectAnnualYear(prefix,y){
 function updateAnnualYearButtons(prefix){
   var pre=prefix==="emp"?"":prefix+"-";
   var eligibleYears=[];
-  [2568,2569].forEach(function(y){
-    var btn=$(pre+"btn-annual-year-"+(y===2568?"68":"69"));
+  [2568,2569,2570].forEach(function(y){
+    var btn=$(pre+"btn-annual-year-"+(y===2568?"68":y===2569?"69":"70"));
     if(!btn)return;
     var qv=(getUserQuota(currentUser._key,y).annual)||{};
-    var eligible=qv.eligible!==false;
+    var yOpen=isAnnualYearOpen(currentUser._key,y);
+    var eligible=qv.eligible!==false&&yOpen;
     if(eligible)eligibleYears.push(y);
     btn.disabled=!eligible;
     btn.style.opacity=eligible?"1":"0.4";
     btn.style.cursor=eligible?"pointer":"not-allowed";
-    btn.title=eligible?"":"ไม่มีสิทธิ์ลาพักร้อนในปีนี้";
+    btn.title=eligible?"":(yOpen?"ไม่มีสิทธิ์ลาพักร้อนในปีนี้":"ปีนี้ยังไม่เปิดให้ใช้งาน");
   });
   var cur=ST[prefix].annualYear||getCurrentBuddhistYear();
   var curEligible=eligibleYears.indexOf(cur)!==-1;
@@ -1422,6 +1555,7 @@ async function submitLeave(prefix){
   else{from=$(pre+"f-from")?$(pre+"f-from").value:"";to=$(pre+"f-to")?$(pre+"f-to").value:"";}
   var note=($(noteId)?$(noteId).value:"").trim();
   if(!note||!t||!from)return;
+  if(!isLeaveTypeOpen(currentUser._key,t)){alert("⚠️ ไม่สามารถยื่นคำขอลาได้\n\nประเภทการลานี้ถูกปิดโดยผู้ดูแลระบบ\nกรุณาติดต่อผู้ดูแลระบบหากมีข้อสงสัย");return;}
   var isDayoff=t==="dayoff",isComp=t==="comp";
   var dayoffDate=isDayoff?($(pre+"f-dayoff")?$(pre+"f-dayoff").value:null):null;
   var compVal=isComp&&$(pre+"f-comp-holiday")?$(pre+"f-comp-holiday").value:"";
@@ -1450,6 +1584,10 @@ async function submitLeave(prefix){
   var selectedAnnualYear=t==="annual"?(ST[prefix].annualYear||getCurrentBuddhistYear()):null;
   if(QUOTA_HARD_BLOCK.indexOf(t)!==-1){
     var uq=t==="annual"?getUserQuota(currentUser._key,selectedAnnualYear):getUserQuota(currentUser._key),qv=uq[t]||{used:0,total:0},remaining=qv.total-qv.used;
+    if(t==="annual"&&!isAnnualYearOpen(currentUser._key,selectedAnnualYear)){
+      alert("⚠️ ไม่สามารถยื่นคำขอลาได้\n\n"+annualYearClosedMsg(selectedAnnualYear));
+      return;
+    }
     if(t==="annual"&&qv.eligible===false){
       alert("⚠️ ไม่สามารถยื่นคำขอลาได้\n\nคุณไม่มีสิทธิ์ลาพักร้อนในปี "+selectedAnnualYear+"\n\nกรุณาติดต่อผู้ดูแลระบบหากมีข้อสงสัย");
       return;
@@ -1504,7 +1642,7 @@ async function submitLeave(prefix){
 }
 
 /* ── Admin leaves ── */
-function adminMainTab(tab,btn){document.querySelectorAll("#view-admin > .tabs .tab-btn").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");hide("admin-leaves");hide("admin-employees");hide("admin-holidays");hide("admin-calendar-section");if(tab==="leaves")show("admin-leaves");else if(tab==="employees")show("admin-employees");else if(tab==="holidays"){show("admin-holidays");renderAdminHolidays();}else{show("admin-calendar-section");renderLeaveCalendar("admin");}}
+function adminMainTab(tab,btn){document.querySelectorAll("#view-admin > .tabs .tab-btn").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");hide("admin-leaves");hide("admin-employees");hide("admin-holidays");hide("admin-leavesettings");hide("admin-calendar-section");if(tab==="leaves")show("admin-leaves");else if(tab==="employees")show("admin-employees");else if(tab==="leavesettings"){show("admin-leavesettings");renderLeaveSettings();}else if(tab==="holidays"){show("admin-holidays");renderAdminHolidays();}else{show("admin-calendar-section");renderLeaveCalendar("admin");}}
 function adminStatusTab(tab,btn){adminLeaveTabState=tab;document.querySelectorAll("#admin-leaves .subtab").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");renderLeaves();}
 function renderLeaves(){
   if(!currentUser||currentUser.role!=="admin")return;
@@ -1612,7 +1750,7 @@ function renderEmpTable(){
   tb.innerHTML=all.length?all.map(function(u){var tenure=u.startDate?calcTenure(u.startDate):"",ci=u.company&&COMPANIES[u.company]?COMPANIES[u.company]:null;return "<tr><td><div style='font-weight:600'>"+u.name+"</div>"+(tenure?"<div style='font-size:11px;color:#aaa'>อายุงาน "+tenure+"</div>":"")+"</td><td style='font-family:monospace;font-size:12px;color:#666'>"+u.username+"</td><td>"+(u.position||"—")+"</td><td>"+(u.dept?deptPill(u.dept):"—")+"</td><td>"+(ci?"<span class='company-pill' style='color:"+ci.color+";background:"+ci.bg+";border-color:"+ci.border+"'>"+ci.short+"</span>":"—")+"</td><td><select onchange=\"changeRole('"+u._key+"',this.value)\" style='padding:4px 8px;border-radius:8px;border:1.5px solid #e8e8e8;font-size:12px;font-weight:600;color:"+ROLE_COLOR[u.role]+";background:#fafafa;cursor:pointer;outline:none'>"+Object.entries(ROLE_LABEL).map(function(e){return "<option value='"+e[0]+"'"+(u.role===e[0]?" selected":"")+">"+e[1]+"</option>";}).join("")+"</select></td><td style='white-space:nowrap'><button class='btn-edit' onclick=\"openEmpModal('"+u._key+"')\">✏️</button> <button class='btn-edit' style='border-color:#bfdbfe;color:#1e40af' onclick=\"openQuotaModal('"+u._key+"')\">📅</button>"+(canLeave(u.role)?" <button class='btn-edit' style='border-color:#ddd6fe;color:#6d28d9' onclick=\"openApproverModal('"+u._key+"')\" title='กำหนดผู้อนุมัติ'>👥</button>":"")+(u._key!==currentUser._key?" <button class='btn-del' onclick=\"openDelModal('"+u._key+"','"+u.name+"')\">🗑️</button>":"")+"</td></tr>";}).join(""):"<tr><td colspan='7' style='text-align:center;color:#bbb;padding:32px'>ไม่พบพนักงาน</td></tr>";
 }
 function openEmpModal(key){empEditId=key;$("em-err").classList.add("hidden");if(key){var u=usersData[key];if(!u)return;$("emp-modal-title").textContent="แก้ไขข้อมูลพนักงาน";$("em-name").value=u.name||"";$("em-username").value=u.username||"";$("em-password").value=u.password||"";$("em-position").value=u.position||"";$("em-startdate").value=u.startDate||"";$("em-dept").value=u.dept||"steak";$("em-role").value=u.role||"employee";$("em-custom-label").value=u.customRoleLabel||"";$("em-company").value=u.company||"";$("em-telegram").value=u.telegramChatId||"";}else{$("emp-modal-title").textContent="เพิ่มพนักงานใหม่";["em-name","em-username","em-password","em-position","em-startdate","em-custom-label","em-telegram"].forEach(function(id){$(id).value="";});$("em-dept").value="steak";$("em-role").value="employee";$("em-company").value="";}show("emp-modal");}
-async function saveEmployee(){var name=($("em-name").value||"").trim(),username=($("em-username").value||"").trim(),password=($("em-password").value||"").trim(),position=($("em-position").value||"").trim(),startDate=$("em-startdate").value||"",dept=$("em-dept").value||"steak",role=$("em-role").value||"employee",customRoleLabel=($("em-custom-label").value||"").trim(),company=$("em-company").value||"",telegramChatId=($("em-telegram").value||"").trim();if(!name||!username||!password){$("em-err-text").textContent="กรุณากรอกชื่อ Username และรหัสผ่าน";show("em-err");return;}var snap=await refUsers().once("value"),all=snap.val()||{};if(Object.entries(all).filter(function(e){return e[1].username===username&&e[0]!==empEditId;}).length){$("em-err-text").textContent="Username นี้ถูกใช้แล้ว";show("em-err");return;}var data={name:name,username:username,password:password,position:position,startDate:startDate,dept:role==="admin"?null:dept,role:role,avatar:name[0],color:ROLE_COLOR[role]||"#1a1a1a",customRoleLabel:customRoleLabel,company:company,telegramChatId:telegramChatId};if(empEditId){await refUser(empEditId).update(data);}else{var nk=refUsers().push().key;await refUser(nk).set(data);if(canLeave(role)){var initQuota=JSON.parse(JSON.stringify(DEFAULT_QUOTA));var cy0=getCurrentBuddhistYear();initQuota.annual={};initQuota.annual[cy0]={used:0,total:getAnnualQuotaTotal(startDate)};initQuota.comp={};initQuota.comp[cy0]={used:0,total:DEFAULT_QUOTA.comp.total};await refQuota().child(nk).set(initQuota);}}closeModal("emp-modal");}
+async function saveEmployee(){var name=($("em-name").value||"").trim(),username=($("em-username").value||"").trim(),password=($("em-password").value||"").trim(),position=($("em-position").value||"").trim(),startDate=$("em-startdate").value||"",dept=$("em-dept").value||"steak",role=$("em-role").value||"employee",customRoleLabel=($("em-custom-label").value||"").trim(),company=$("em-company").value||"",telegramChatId=($("em-telegram").value||"").trim();if(!name||!username||!password){$("em-err-text").textContent="กรุณากรอกชื่อ Username และรหัสผ่าน";show("em-err");return;}var snap=await refUsers().once("value"),all=snap.val()||{};if(Object.entries(all).filter(function(e){return e[1].username===username&&e[0]!==empEditId;}).length){$("em-err-text").textContent="Username นี้ถูกใช้แล้ว";show("em-err");return;}var data={name:name,username:username,password:password,position:position,startDate:startDate,dept:role==="admin"?null:dept,role:role,avatar:name[0],color:ROLE_COLOR[role]||"#1a1a1a",customRoleLabel:customRoleLabel,company:company,telegramChatId:telegramChatId};if(empEditId){await refUser(empEditId).update(data);}else{var nk=refUsers().push().key;await refUser(nk).set(data);if(canLeave(role)){var initQuota=JSON.parse(JSON.stringify(DEFAULT_QUOTA));var cy0=getCurrentBuddhistYear();initQuota.annual={};initQuota.annual[cy0]={used:0,total:getAnnualQuotaTotal(startDate,cy0)};initQuota.comp={};initQuota.comp[cy0]={used:0,total:DEFAULT_QUOTA.comp.total};await refQuota().child(nk).set(initQuota);}}closeModal("emp-modal");}
 function changeRole(key,newRole){auditLog("change_role",key,{from:(usersData[key]||{}).role||"",to:newRole});refUser(key).update({role:newRole,color:ROLE_COLOR[newRole]||"#1a1a1a"});}
 function openDelModal(key,name){delTargetId=key;$("del-emp-name").textContent=name;show("del-modal");}
 async function confirmDelete(){if(!delTargetId)return;auditLog("delete_employee",delTargetId,{name:(usersData[delTargetId]||{}).name||"",role:(usersData[delTargetId]||{}).role||""});await refUser(delTargetId).remove();closeModal("del-modal");delTargetId=null;}
@@ -1655,10 +1793,10 @@ function selectQuotaCompYear(y){
 function renderAnnualQuotaBlock(key){
   var years=getAnnualQuotaYears(key);
   if(quotaAnnualYearState===null||years.indexOf(quotaAnnualYearState)===-1)quotaAnnualYearState=getCurrentBuddhistYear();
-  var tabsHTML=years.map(function(y){return "<span style='display:inline-flex;align-items:center;gap:2px'><button class='subtab"+(y===quotaAnnualYearState?" active":"")+"' onclick=\"selectQuotaAnnualYear("+y+")\">ปี "+y+"</button>"+(y!==2568&&y!==2569?"<button title='ลบปีนี้ (เฉพาะพนักงานคนนี้)' onclick=\"deleteEmployeeQuotaYear('annual',"+y+")\" style='width:20px;height:20px;border-radius:50%;border:none;background:#fef2f2;color:#991b1b;font-size:11px;cursor:pointer'>✕</button>":"")+"</span>";}).join("");
+  var tabsHTML=years.map(function(y){return "<span style='display:inline-flex;align-items:center;gap:2px'><button class='subtab"+(y===quotaAnnualYearState?" active":"")+"' onclick=\"selectQuotaAnnualYear("+y+")\">ปี "+y+"</button>"+(y!==2568&&y!==2569&&y!==2570?"<button title='ลบปีนี้ (เฉพาะพนักงานคนนี้)' onclick=\"deleteEmployeeQuotaYear('annual',"+y+")\" style='width:20px;height:20px;border-radius:50%;border:none;background:#fef2f2;color:#991b1b;font-size:11px;cursor:pointer'>✕</button>":"")+"</span>";}).join("");
   var yearBlocks=years.map(function(y){
     var qv=getAnnualQuotaForYear(key,y);
-    return "<div id='quota-annual-year-"+y+"' style='display:"+(y===quotaAnnualYearState?"block":"none")+"'><label style='display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;font-size:12.5px;font-weight:600'><input type='checkbox' id='q-annual-eligible-"+y+"'"+(qv.eligible?" checked":"")+" style='width:16px;height:16px' onchange=\"toggleAnnualEligible("+y+",this.checked)\"> มีสิทธิ์ลาพักร้อนในปีนี้</label><div id='quota-annual-inputs-"+y+"' style='display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:"+(qv.eligible?"1":"0.45")+"'><div><label style='font-size:10px;color:#999;display:block;margin-bottom:3px'>ใช้ไปแล้ว</label><input type='number' id='q-annual-used-"+y+"' value='"+qv.used+"' min='0' step='0.5' class='field-input' style='padding:6px;font-size:13px;text-align:center'"+(qv.eligible?"":" disabled")+"></div><div><label style='font-size:10px;color:#999;display:block;margin-bottom:3px'>โควต้ารวม</label><input type='number' id='q-annual-total-"+y+"' value='"+qv.total+"' min='0' step='0.5' class='field-input' style='padding:6px;font-size:13px;text-align:center'"+(qv.eligible?"":" disabled")+"></div></div></div>";
+    return "<div id='quota-annual-year-"+y+"' style='display:"+(y===quotaAnnualYearState?"block":"none")+"'><label style='display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;font-size:12.5px;font-weight:600'><input type='checkbox' id='q-annual-eligible-"+y+"'"+(qv.eligible?" checked":"")+" style='width:16px;height:16px' onchange=\"toggleAnnualEligible("+y+",this.checked)\"> มีสิทธิ์ลาพักร้อนในปีนี้</label><div style='font-size:11px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 10px;margin:-2px 0 10px'>"+annualRuleNote(key,y)+"</div><div id='quota-annual-inputs-"+y+"' style='display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:"+(qv.eligible?"1":"0.45")+"'><div><label style='font-size:10px;color:#999;display:block;margin-bottom:3px'>ใช้ไปแล้ว</label><input type='number' id='q-annual-used-"+y+"' value='"+qv.used+"' min='0' step='0.5' class='field-input' style='padding:6px;font-size:13px;text-align:center'"+(qv.eligible?"":" disabled")+"></div><div><label style='font-size:10px;color:#999;display:block;margin-bottom:3px'>โควต้ารวม</label><input type='number' id='q-annual-total-"+y+"' value='"+qv.total+"' min='0' step='0.5' class='field-input' style='padding:6px;font-size:13px;text-align:center'"+(qv.eligible?"":" disabled")+"></div></div></div>";
   }).join("");
   $("quota-annual-block").innerHTML="<div style='padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px'><div style='display:flex;align-items:center;gap:8px;margin-bottom:8px'><span>🏖️</span><strong style='font-size:13px'>ลาพักร้อน (แยกตามปี)</strong></div><div class='subtabs' style='margin-bottom:10px'>"+tabsHTML+"</div>"+yearBlocks+"</div>";
 }
@@ -1880,7 +2018,7 @@ function addHolidayYear(){
 }
 
 /* ── Sync quota ── */
-async function syncQuotaDefaults(){if(!confirm("อัปเดตโควต้าวันลาให้พนักงานทุกคนตามเงื่อนไขใหม่?\n(รวมกฎ: พนักงานอายุงานไม่ถึง 1 ปี จะได้โควต้าลาพักร้อน = 0 โดยอัตโนมัติ)"))return;var uSnap=await refUsers().once("value"),uAll=uSnap.val()||{},qSnap=await refQuota().once("value"),qAll=qSnap.val()||{},upd={};var cyS=getCurrentBuddhistYear();Object.entries(uAll).forEach(function(e){var k=e[0],u=e[1];if(!canLeave(u.role))return;var cur=qAll[k]||{},merged={};Object.keys(DEFAULT_QUOTA).forEach(function(type){var def=DEFAULT_QUOTA[type],saved=cur[type]||{};if(type==="annual"){var existingAnnual={};if(saved.used!==undefined||saved.total!==undefined){existingAnnual[cyS]={used:saved.used||0,total:saved.total,eligible:saved.eligible!==undefined?!!saved.eligible:undefined};}else{existingAnnual=Object.assign({},saved);}var prevY=existingAnnual[cyS]||{};existingAnnual[cyS]={used:prevY.used||0,total:getAnnualQuotaTotal(u.startDate),eligible:prevY.eligible!==undefined?prevY.eligible:hasOneYearTenure(u.startDate)};merged.annual=existingAnnual;return;}if(type==="comp"){var existingComp={};if(saved.used!==undefined||saved.total!==undefined){existingComp[cyS]={used:saved.used||0,total:saved.total};}else{existingComp=Object.assign({},saved);}var prevC=existingComp[cyS]||{};existingComp[cyS]={used:prevC.used||0,total:(prevC.total&&prevC.total>=def.total)?prevC.total:def.total};merged.comp=existingComp;return;}merged[type]={used:saved.used||0,total:(saved.total&&saved.total>=def.total)?saved.total:def.total};});upd[k]=merged;});if(Object.keys(upd).length){await refQuota().update(upd);auditLog("sync_quota_defaults","",{count:Object.keys(upd).length});alert("✅ อัปเดตโควต้าเรียบร้อย "+Object.keys(upd).length+" คน");}}
+async function syncQuotaDefaults(){if(!confirm("อัปเดตโควต้าวันลาให้พนักงานทุกคนตามเงื่อนไขใหม่?\n(รวมกฎ: พนักงานอายุงานไม่ถึง 1 ปี จะได้โควต้าลาพักร้อน = 0 โดยอัตโนมัติ)"))return;var uSnap=await refUsers().once("value"),uAll=uSnap.val()||{},qSnap=await refQuota().once("value"),qAll=qSnap.val()||{},upd={};var cyS=getCurrentBuddhistYear();Object.entries(uAll).forEach(function(e){var k=e[0],u=e[1];if(!canLeave(u.role))return;var cur=qAll[k]||{},merged={};Object.keys(DEFAULT_QUOTA).forEach(function(type){var def=DEFAULT_QUOTA[type],saved=cur[type]||{};if(type==="annual"){var existingAnnual={};if(saved.used!==undefined||saved.total!==undefined){existingAnnual[cyS]={used:saved.used||0,total:saved.total,eligible:saved.eligible!==undefined?!!saved.eligible:undefined};}else{existingAnnual=Object.assign({},saved);}var prevY=existingAnnual[cyS]||{};existingAnnual[cyS]={used:prevY.used||0,total:getAnnualQuotaTotal(u.startDate,cyS),eligible:prevY.eligible!==undefined?prevY.eligible:annualEntitlement(u.startDate,cyS).eligible};merged.annual=existingAnnual;return;}if(type==="comp"){var existingComp={};if(saved.used!==undefined||saved.total!==undefined){existingComp[cyS]={used:saved.used||0,total:saved.total};}else{existingComp=Object.assign({},saved);}var prevC=existingComp[cyS]||{};existingComp[cyS]={used:prevC.used||0,total:(prevC.total&&prevC.total>=def.total)?prevC.total:def.total};merged.comp=existingComp;return;}merged[type]={used:saved.used||0,total:(saved.total&&saved.total>=def.total)?saved.total:def.total};});upd[k]=merged;});if(Object.keys(upd).length){await refQuota().update(upd);auditLog("sync_quota_defaults","",{count:Object.keys(upd).length});alert("✅ อัปเดตโควต้าเรียบร้อย "+Object.keys(upd).length+" คน");}}
 
 /* ── Copy employees ── */
 async function openCopyEmpModal(){$("copy-search").value="";$("copy-result").classList.add("hidden");$("copy-from-branch").value=currentBranch==="farm"?"ho":"farm";$("copy-to-branch").value=currentBranch;await loadCopySourceEmps();show("copy-emp-modal");}
